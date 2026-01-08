@@ -1,37 +1,205 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>贪吃蛇游戏</title>
+    <title>企業內部 FAE 系統</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>贪吃蛇游戏</h1>
-        <div class="game-info">
-            <div class="score">分数: <span id="score">0</span></div>
-            <div class="high-score">最高分: <span id="highScore">0</span></div>
-        </div>
-        <div class="game-container">
-            <canvas id="gameCanvas" width="400" height="400"></canvas>
-        </div>
-        <div class="controls">
-            <button id="startBtn">开始游戏</button>
-            <button id="pauseBtn">暂停</button>
-            <button id="restartBtn">重新开始</button>
-        </div>
-        <div class="speed-control">
-            <label for="speedSlider">游戏速度: <span id="speedValue">中等</span></label>
-            <input type="range" id="speedSlider" min="1" max="10" value="5" class="slider">
-        </div>
-        <div class="instructions">
-            <h2>游戏说明</h2>
-            <p>使用键盘方向键 ↑ ↓ ← → 控制蛇的移动方向</p>
-            <p>吃到食物可以增加分数和蛇的长度</p>
-            <p>撞到墙壁或自己的身体游戏结束</p>
-        </div>
+    <div class="app">
+        <header class="top-bar">
+            <div class="logo">GIGABYTE</div>
+            <nav class="tabs">
+                <button class="tab">待簽核 <span class="badge">0</span></button>
+                <button class="tab">待立案品 <span class="badge">0</span></button>
+                <button class="tab active">FAE Issue <span class="badge">15</span></button>
+                <button class="tab">RMA追蹤</button>
+                <button class="tab">RMA Issue</button>
+                <button class="tab">投票項目維護</button>
+            </nav>
+            <div class="user-meta">
+                <span class="user-pill">FAE Portal</span>
+            </div>
+        </header>
+
+        <section class="card search-area">
+            <div class="section-title">查詢條件</div>
+            <div class="form-grid">
+                <label class="field">
+                    <span>Model Name</span>
+                    <input type="text" placeholder="請輸入 Model Name">
+                </label>
+                <label class="field">
+                    <span>SN</span>
+                    <input type="text" placeholder="請輸入 SN">
+                </label>
+                <label class="field">
+                    <span>提報人員</span>
+                    <input type="text" placeholder="請輸入提報人員">
+                </label>
+                <label class="field">
+                    <span>表單狀態</span>
+                    <select>
+                        <option>Normal</option>
+                        <option>Closed</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>簽核狀態</span>
+                    <select>
+                        <option>全部</option>
+                        <option>待簽核</option>
+                        <option>簽核中</option>
+                        <option>已簽核</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>開立日期(始)</span>
+                    <input type="text" placeholder="YYYY/MM/DD">
+                </label>
+                <label class="field">
+                    <span>開立日期(止)</span>
+                    <input type="text" placeholder="YYYY/MM/DD">
+                </label>
+                <label class="field">
+                    <span>建立人員</span>
+                    <input type="text" placeholder="請輸入建立人員">
+                </label>
+                <label class="field">
+                    <span>Issue Desc</span>
+                    <input type="text" placeholder="關鍵字搜尋">
+                </label>
+                <div class="field actions">
+                    <button class="btn primary">查詢</button>
+                    <button class="btn ghost">重置</button>
+                </div>
+            </div>
+            <div class="bottom-actions">
+                <button class="btn outline">新增</button>
+                <button class="btn outline">匯出</button>
+            </div>
+        </section>
+
+        <section class="card filters">
+            <div class="filter-row">
+                <div class="filter-label">負責FAE：</div>
+                <div class="chip-group">
+                    <label class="chip"><input type="checkbox" checked>全部</label>
+                    <label class="chip"><input type="checkbox">李金陽(3)</label>
+                    <label class="chip"><input type="checkbox">胡鐵城(4)</label>
+                    <label class="chip"><input type="checkbox">廖宏昌(8)</label>
+                </div>
+            </div>
+            <div class="filter-row">
+                <div class="filter-label">負責RD：</div>
+                <div class="chip-group">
+                    <label class="chip"><input type="checkbox" checked>全部</label>
+                    <label class="chip"><input type="checkbox">李延霖(2)</label>
+                    <label class="chip"><input type="checkbox">鍾任宗(1)</label>
+                    <label class="chip"><input type="checkbox">吳海菁(1)</label>
+                    <label class="chip"><input type="checkbox">蘇靖(1)</label>
+                    <label class="chip"><input type="checkbox">杜昇杰(1)</label>
+                    <label class="chip"><input type="checkbox">劉廷漢(1)</label>
+                    <label class="chip"><input type="checkbox">朱群芳(4)</label>
+                    <label class="chip"><input type="checkbox">楊東森(1)</label>
+                    <label class="chip"><input type="checkbox">雷文璿(6)</label>
+                    <label class="chip"><input type="checkbox">陳樂燁(1)</label>
+                    <label class="chip"><input type="checkbox">張藝(2)</label>
+                    <label class="chip"><input type="checkbox">林立凱(1)</label>
+                    <label class="chip"><input type="checkbox">張小南(1)</label>
+                    <label class="chip"><input type="checkbox">劉心玟(2)</label>
+                    <label class="chip"><input type="checkbox">張子玟(1)</label>
+                    <label class="chip"><input type="checkbox">周東賢(2)</label>
+                    <label class="chip"><input type="checkbox">劉健瑋(1)</label>
+                </div>
+            </div>
+        </section>
+
+        <section class="card table-area">
+            <div class="sub-tabs">
+                <button class="sub-tab active">全部(15)</button>
+                <button class="sub-tab">處理中(0)</button>
+                <button class="sub-tab">追蹤中(14)</button>
+                <button class="sub-tab">已解決(1)</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>狀態</th>
+                            <th>Model Name</th>
+                            <th>提報人</th>
+                            <th>嚴重程度</th>
+                            <th>簽核狀態</th>
+                            <th>待簽人員</th>
+                            <th>FAE</th>
+                            <th>負責RD</th>
+                            <th>建立日期</th>
+                            <th>追蹤到期日</th>
+                            <th>警示狀態</th>
+                            <th>表單狀態</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>000424</td>
+                            <td><span class="status tracking">追蹤中</span></td>
+                            <td>GV-N4080AORUSX WB-16GD</td>
+                            <td>林映辰</td>
+                            <td>高</td>
+                            <td>簽核中</td>
+                            <td>品質/PE</td>
+                            <td>廖宏昌</td>
+                            <td>雷文璿</td>
+                            <td>2024/07/03</td>
+                            <td>2024/07/20</td>
+                            <td><span class="alert warning">需追蹤</span></td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>000425</td>
+                            <td><span class="status pending">處理中</span></td>
+                            <td>GV-N4070GAMING OC-12GD</td>
+                            <td>吳俊毅</td>
+                            <td>中</td>
+                            <td>待簽核</td>
+                            <td>FAE/RD</td>
+                            <td>李金陽</td>
+                            <td>朱群芳</td>
+                            <td>2024/07/04</td>
+                            <td>2024/07/18</td>
+                            <td><span class="alert">一般</span></td>
+                            <td>Normal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="details">
+            <div class="card detail-card">
+                <div class="section-title">Issue Desc</div>
+                <textarea class="issue-text" rows="7" readonly>
+N4080AORUS X WB-16GD 客戶回饋疑似「漏液導致CPU、主機板燒毀」
+RMA 實物檢測：未發現漏液殘留/腐蝕/燒毀痕跡；對地阻值量測正常；故障表現為不開機。
+目前需收集實物回 FAE/RD 進一步拆解確認，並同步通知品質/PE/水冷模組供應商。
+                </textarea>
+            </div>
+            <div class="card detail-card side-card">
+                <div class="section-title">簽核/提醒</div>
+                <div class="checklist">
+                    <label><input type="checkbox">品質代表</label>
+                    <label><input type="checkbox">PE 主管</label>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn primary">送出簽核</button>
+                    <button class="btn ghost">催簽</button>
+                </div>
+                <div class="reminder">待簽核：2 人（超過 3 天）</div>
+            </div>
+        </section>
     </div>
-    <script src="script.js"></script>
 </body>
 </html>
